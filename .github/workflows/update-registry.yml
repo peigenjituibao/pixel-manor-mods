@@ -1,0 +1,47 @@
+name: Update mod registry
+
+on:
+  push:
+    branches: [main]
+    paths: [approvals.json]
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mod-registry-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run offline tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Update registry
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/update_registry.py
+
+      - name: Commit changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- index.json candidates.json; then
+            echo "No registry changes"
+            exit 0
+          fi
+          git add -- index.json candidates.json
+          git commit -m "chore: update mod registry"
+          git push

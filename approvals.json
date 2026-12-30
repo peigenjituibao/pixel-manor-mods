@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "approvals": [
+    {
+      "id": "dounai_skin",
+      "repo": "peigenjituibao/pixel-manor-dounai-skin",
+      "version": "1.0.0",
+      "status": "reviewed",
+      "sha256": "e805c305516df312459c064f51377750a3f618ac70ac584a6988aeafe53ae393",
+      "revoked": false
+    }
+  ]
+}
