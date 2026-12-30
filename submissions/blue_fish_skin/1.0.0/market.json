@@ -1,0 +1,12 @@
+{
+	"api_version": 1,
+	"author": "像素庄园",
+	"category": "外观",
+	"dependencies": [],
+	"description": "工人皮肤「蓝色大肥鱼」+ 市场商品「大肥鱼皮肤」（10000 金币购买，购买后立即切换当前存档全部工人外观）。",
+	"id": "blue_fish_skin",
+	"max_game": "",
+	"min_game": "0.1.42",
+	"name": "皮肤：蓝色大肥鱼",
+	"version": "1.0.0"
+}
