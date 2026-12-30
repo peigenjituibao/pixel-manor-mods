@@ -10,6 +10,14 @@
       "revoked": false
     },
     {
+      "id": "dounai_skin",
+      "repo": "peigenjituibao/pixel-manor-dounai-skin",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "sha256": "ecab92948a13d67de9f70e28871e30efd0652a4380f4bb38fb10990890a14a47",
+      "revoked": false
+    },
+    {
       "id": "blue_fish_skin",
       "version": "1.0.0",
       "repo": "peigenjituibao/pixel-manor-mods",
