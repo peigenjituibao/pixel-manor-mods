@@ -408,7 +408,7 @@ def validate_release_asset_url(
     return text
 
 
-def validate_item_url(url: Any, repo: str, version: str, field_name: str = "url") -> str:
+def validate_item_url(url: Any, repo: str, version: str, field_name: str = "url", *, mod_id: str = "") -> str:
     text = _require_str(url, field_name, MAX_URL)
     if not text or _has_forbidden_url_chars(text):
         raise RegistryError(f"{field_name} 含非法字符")
@@ -432,6 +432,8 @@ def validate_item_url(url: Any, repo: str, version: str, field_name: str = "url"
         raise RegistryError(f"{field_name} 与仓库不一致")
     if kind != "releases" or download != "download":
         raise RegistryError(f"{field_name} 不是 GitHub Release 下载地址")
+    if mod_id and tag == f"{mod_id}-v{version}" and filename == f"{mod_id}-{version}.zip":
+        tag = version
     if not is_valid_version(tag) or validate_version(tag, field_name) != version:
         raise RegistryError(f"{field_name} 中的 release tag 与 version 不一致")
     if not filename.lower().endswith(".zip"):
@@ -862,7 +864,7 @@ def validate_item_base(raw: Any, label: str = "item", allow_review: bool = False
     description = _clean_description(raw["description"], f"{label}.description")
     category = _clean_line(raw["category"], f"{label}.category", MAX_CATEGORY)
     repo = validate_repo(raw["repo"], f"{label}.repo")
-    url = validate_item_url(raw["url"], repo, version, f"{label}.url")
+    url = validate_item_url(raw["url"], repo, version, f"{label}.url", mod_id=item_id)
     sha256 = validate_sha256(raw["sha256"], f"{label}.sha256")
     downloads = _to_int(raw["downloads"], f"{label}.downloads")
     if downloads < 0:
@@ -1281,6 +1283,17 @@ class GitHubClient:
         else:
             self.search_incomplete = True
 
+    def central_downloads(self, item: dict) -> int:
+        tag = f"{item['id']}-v{item['version']}"
+        release = self._api_get_json(f"/repos/{item['repo']}/releases/tags/{tag}")
+        if isinstance(release, dict) and isinstance(release.get("assets"), list):
+            for asset in release["assets"]:
+                if isinstance(asset, dict) and asset.get("browser_download_url") == item["url"] and asset.get("digest") == "sha256:" + item["sha256"]:
+                    count = _to_int(asset.get("download_count"), "download_count")
+                    if count >= 0:
+                        return count
+        raise RegistryError("No matching central Release asset")
+
     def latest_release(self, repo: str) -> Optional[dict]:
         path = f"/repos/{urllib.parse.quote(repo, safe='/')}/releases/latest"
         try:
@@ -1653,6 +1666,11 @@ def run_update(
                 f"审批 {mod_id}@{approval.version} 缺少可用元数据（latest release 不匹配且无缓存），暂不收录"
             )
             continue
+        if approval.note.startswith("github:") and not getattr(client, "rate_limited", False):
+            try:
+                base = dict(base, downloads=client.central_downloads(base))
+            except RegistryError as exc:
+                summary.warnings.append(f"{mod_id}: 保留上次下载数，{exc}")
         new_mods.append(make_index_item(base, approval))
     new_mods.sort(key=lambda item: item["id"])
 

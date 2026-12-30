@@ -3,7 +3,7 @@ name: Update mod registry
 on:
   push:
     branches: [main]
-    paths: [approvals.json]
+    paths: [approvals.json, 'submissions/**']
   schedule:
     - cron: "17 3 * * *"
   workflow_dispatch:
@@ -20,12 +20,29 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      pull-requests: read
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Sync current registry
+        run: git pull --ff-only origin main
 
       - name: Run offline tests
         run: python3 -m unittest discover -s tests -v
+
+      - name: Publish reviewed submission from merged PR
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          if ! git diff --quiet "$BEFORE" "$GITHUB_SHA" -- submissions/; then
+            python3 scripts/submissions.py --base "$BEFORE" --head "$GITHUB_SHA" --publish
+          fi
 
       - name: Update registry
         env:
@@ -38,10 +55,10 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- index.json candidates.json; then
+          if git diff --quiet -- index.json candidates.json approvals.json; then
             echo "No registry changes"
             exit 0
           fi
-          git add -- index.json candidates.json
+          git add -- index.json candidates.json approvals.json
           git commit -m "chore: update mod registry"
           git push
