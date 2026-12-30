@@ -4,13 +4,14 @@
     {
       "id": "blue_fish_skin",
       "name": "皮肤：蓝色大肥鱼",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "像素庄园",
       "description": "工人皮肤「蓝色大肥鱼」+ 市场商品「大肥鱼皮肤」（10000 金币购买，购买后立即切换当前存档全部工人外观）。",
       "category": "外观",
       "repo": "peigenjituibao/pixel-manor-mods",
-      "url": "https://github.com/peigenjituibao/pixel-manor-mods/releases/download/blue_fish_skin-v1.0.0/blue_fish_skin-1.0.0.zip",
-      "sha256": "983291bc5a83923ab910e3e60adaffac17158cd4fcc6ab0d86c406fca0ea5d59",
+      "url": "https://github.com/peigenjituibao/pixel-manor-mods/releases/download/blue_fish_skin-v1.1.0/blue_fish_skin-1.1.0.zip",
+      "sha256": "f32bed7728676873e4176345039b0f49f58c1e410d081fbd6a1b14005295973c",
+      "cover": "https://github.com/peigenjituibao/pixel-manor-mods/releases/download/blue_fish_skin-v1.1.0/cover.png",
       "downloads": 0,
       "dependencies": [],
       "min_game": "0.1.42",
@@ -19,8 +20,8 @@
       "review": {
         "status": "reviewed",
         "id": "blue_fish_skin",
-        "version": "1.0.0",
-        "sha256": "983291bc5a83923ab910e3e60adaffac17158cd4fcc6ab0d86c406fca0ea5d59"
+        "version": "1.1.0",
+        "sha256": "f32bed7728676873e4176345039b0f49f58c1e410d081fbd6a1b14005295973c"
       }
     },
     {
@@ -34,7 +35,7 @@
       "url": "https://github.com/peigenjituibao/pixel-manor-dounai-skin/releases/download/v1.1.0/dounai_skin-1.1.0.zip",
       "sha256": "ecab92948a13d67de9f70e28871e30efd0652a4380f4bb38fb10990890a14a47",
       "cover": "https://github.com/peigenjituibao/pixel-manor-dounai-skin/releases/download/v1.1.0/cover.png",
-      "downloads": 0,
+      "downloads": 2,
       "dependencies": [],
       "min_game": "0.1.42",
       "max_game": "",

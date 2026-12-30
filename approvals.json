@@ -25,6 +25,15 @@
       "status": "reviewed",
       "revoked": false,
       "note": "github:peigenjituibao"
+    },
+    {
+      "id": "blue_fish_skin",
+      "version": "1.1.0",
+      "repo": "peigenjituibao/pixel-manor-mods",
+      "sha256": "f32bed7728676873e4176345039b0f49f58c1e410d081fbd6a1b14005295973c",
+      "status": "reviewed",
+      "revoked": false,
+      "note": "github:peigenjituibao"
     }
   ]
 }
